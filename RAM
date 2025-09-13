@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CodeMentor AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+            background-size: 600% 600%;
+            animation: bg 20s ease infinite;
+            overflow: hidden;
+            color: #fff;
+            position: relative
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        .page {
+            text-align: center;
+            display: none;
+            width: 100%
+        }
+
+        #login {
+            display: block
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4
+        }
+
+        input,
+        button,
+        textarea,
+        select {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 12px;
+            outline: none
+        }
+
+        input {
+            width: 200px;
+            text-align: center;
+            font-size: 1em;
+            box-shadow: 0 0 15px rgba(255, 255, 255, .6);
+            transition: .3s
+        }
+
+        input:focus {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px #fff
+        }
+
+        button {
+            cursor: pointer;
+            background: linear-gradient(45deg, #ff6ec7, #ffc371);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .3);
+            transition: .3s
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, .5)
+        }
+
+        .heart {
+            font-size: 60px;
+            color: #ff4d6d;
+            animation: beat 1s infinite
+        }
+
+        @keyframes beat {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.4)
+            }
+        }
+
+        .type {
+            font-size: 2em;
+            margin: 20px 0;
+            min-height: 50px;
+            text-shadow: 0 0 10px #fff
+        }
+
+        #progress {
+            width: 70%;
+            height: 14px;
+            background: rgba(255, 255, 255, .3);
+            border-radius: 20px;
+            margin: 20px auto;
+            overflow: hidden;
+            display: none
+        }
+
+        #bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #00f260, #0575e6);
+            animation: fill 3s forwards
+        }
+
+        @keyframes fill {
+            to {
+                width: 100%
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--c);
+            top: -10px;
+            animation: drop 3s linear forwards
+        }
+
+        @keyframes drop {
+            to {
+                transform: translateY(110vh) rotate(720deg)
+            }
+        }
+
+        .star {
+            font-size: 25px;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .star:hover,
+        .star.active {
+            color: gold;
+            transform: scale(1.2)
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        #help {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: #fff;
+            color: #333;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .3);
+            display: none;
+            transition: .3s
+        }
+
+        #help:hover {
+            box-shadow: 0 0 20px #00f, 0 0 40px #0ff;
+            transform: scale(1.1)
+        }
+
+        /* Bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, .6);
+            animation: float 20s infinite ease-in-out
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(1)
+            }
+
+            50% {
+                transform: translateY(-100vh) scale(1.2)
+            }
+
+            100% {
+                transform: translateY(0) scale(1)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bubbles Background -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            let b = document.createElement("div");
+            b.className = "bubble";
+            let s = Math.random() * 60 + 20;
+            b.style.width = b.style.height = s + "px";
+            b.style.left = Math.random() * 100 + "%";
+            b.style.bottom = Math.random() * 100 + "px";
+            b.style.animationDuration = (10 + Math.random() * 20) + "s";
+            document.body.appendChild(b);
+        }
+        document.addEventListener("mousemove", e => {
+                document.querySelectorAll(".bubble").forEach(b => {
+                    let rect = b.getBoundingClientRect();
+                    let dx = e.clientX - (rect.left + rect.width / 2);
+                    let dy = e.clientY - (rect.top + rect.height / 2);
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        b.style.transform = "translate(" + dx / 3 + "px," + dy / 3 + "px)";
+                    } else {
+                        b.style.transform = "";
+                    }
+                });
+            });
+    </script>
+
+    <!-- Page 1 Login -->
+    <div id="login" class="page">
+        <h1>🌟 CodeMentor AI (Page 1/2)</h1><br>
+        <input id="user" placeholder="Enter Name"><br><br>
+        <button onclick="go()">Login</button>
+    </div>
+
+    <!-- Greeting -->
+    <div id="welcome" class="page">
+        <div class="type" id="msg"></div>
+        <div class="heart">❤️</div>
+        <div id="progress">
+            <div id="bar"></div>
+        </div>
+        <p id="loading"></p>
+    </div>
+
+    <div id="help"
+        onclick="alert('👉 Steps:\\n1. Select language\\n2. Write code\\n3. Run & Analyse\\n💡 Fix errors: close braces, define vars, match types.')">
+        ❓ Help</div>
+
+    <script>
+        // Login -> Greeting -> Main Page
+        function go() {
+            let name = user.value || "Coder";
+            login.style.display = 'none'; welcome.style.display = 'block';
+            typeWriter("💖 Welcome " + name + " 💖");
+            playSound();
+            setTimeout(() => { progress.style.display = 'block'; loading.textContent = "⏳ Loading your coding space..." }, 1500);
+            confettiRain();
+            setTimeout(() => { showMain(name) }, 5000);
+        }
+        // Typewriter
+        function typeWriter(txt) {
+            let i = 0; msg.textContent = ""; let t = setInterval(() => {
+                msg.textContent += txt.charAt(i); i++; if (i >= txt.length) clearInterval(t)
+            }, 80)
+        }
+        // Beep
+        function playSound() {
+            let ctx = new (AudioContext || webkitAudioContext)();
+            let o = ctx.createOscillator(), g = ctx.createGain(); o.connect(g); g.connect(ctx.destination);
+            o.type = "sine"; o.frequency.value = 660; g.gain.setValueAtTime(0.2, ctx.currentTime);
+            o.start(); o.stop(ctx.currentTime + 0.2)
+        }
+        // Confetti
+        function confettiRain() {
+            for (let i = 0; i < 100; i++) {
+                let c = document.createElement("div");
+                c.className = "confetti"; c.style.left = Math.random() * 100 + "%";
+                c.style.setProperty("--c", ["#ff0", "#0f0", "#0ff", "#f0f", "#f00", "#fff"][Math.floor(Math.random() * 6)]);
+                c.style.animationDelay = (Math.random() * 2) + "s"; document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000)
+            }
+        }
+        // Build Main Page dynamically
+        function showMain(name) {
+            welcome.remove();
+            document.body.innerHTML += `
+  <div id="main" style="height:100vh;display:grid;grid-template-columns:200px 1fr 250px;gap:12px;padding:20px;align-items:start;animation:slide 1s forwards">
+   <div style="background:rgba(255,255,255,.15);border-radius:15px;padding:12px;backdrop-filter:blur(8px);box-shadow:0 0 15px rgba(255,255,255,.2)">
+    <h3>📂 Files</h3><ul><li onclick="code.value='print(Hello)'">hello.py</li><li onclick="code.value='<h1>Hi</h1>'">index.html</li></ul>
+   </div>
+   <div>
+    <h2>🚀 Page 2/2 – Coding Platform</h2>
+    <p style="font-size:1.2em">Welcome, ${name} 👋</p>
+    <select id="lang"><option>JS</option><option>Python</option><option>HTML</option></select>
+    <button onclick="gen()">Generate</button><button onclick="run()">Run</button><button onclick="analyze()">Analyze</button>
+    <textarea id="code">// write code here</textarea>
+    <div id="out" style="margin-top:10px;padding:8px;background:#000;color:#0f0;font-family:monospace;min-height:50px;border-radius:8px">Output...</div>
+    <div style="margin-top:10px">Rate us:
+      <span class="star" onclick="rate(1)">★</span><span class="star" onclick="rate(2)">★</span>
+      <span class="star" onclick="rate(3)">★</span><span class="star" onclick="rate(4)">★</span><span class="star" onclick="rate(5)">★</span>
+    </div><br>
+    <a href="mailto:help@codementor.ai">Email</a> | <a href="#">Feedback</a> | <a href="#">Contact</a>
+   </div>
+   <div style="background:rgba(255,255,255,.15);border-radius:15px;padding:12px;backdrop-filter:blur(8px);box-shadow:0 0 15px rgba(255,255,255,.2)">
+    <h3>🔍 Analysis</h3><div id="analysis">...</div>
+   </div>
+  </div>`;
+            help.style.display = 'block';
+        }
+        // Code functions
+        function gen() { let l = lang.value; code.value = l == "JS" ? "function hi(n){return 'Hi '+n}" : l == "Python" ? "def hi(n): return 'Hi '+n" : "<p>Hello</p>" }
+        function run() {
+            if (lang.value !== "JS") { out.textContent = "⚠️ Run works only for JS"; return }
+            try { out.textContent = "✅ " + Function(code.value + ";return 'OK'")() } catch (e) { out.textContent = "❌ " + e.message + " → Fix syntax" }
+        }
+        function analyze() {
+            let c = code.value, a = []; /function|def|<\w+/.test(c) && a.push("Structure found");
+            /for|while/.test(c) && a.push("Loop found"); analysis.textContent = a.join(" • ") || "No patterns"
+        }
+        function rate(n) { document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('active', i < n)) }
+    </script>
+</body>
+
+</html>
+ 
